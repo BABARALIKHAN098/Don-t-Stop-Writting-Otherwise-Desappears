@@ -1,0 +1,110 @@
+/* Modern Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #121212;
+    /* Deep matte black */
+    color: #e0e0e0;
+    /* Off-white for readability */
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Prevent scroll on main body to focus on editor */
+}
+
+/* Typography & Headers */
+h1 {
+    font-weight: 300;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    opacity: 0.9;
+    text-transform: uppercase;
+}
+
+p {
+    color: #a0a0a0;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Editor Styling */
+#editor {
+    width: 80%;
+    max-width: 800px;
+    height: 60vh;
+    background-color: #1e1e1e;
+    /* Slightly lighter surface */
+    color: #e0e0e0;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 2rem;
+    font-size: 1.25rem;
+    font-family: 'Merriweather', 'Georgia', serif;
+    /* Serif for writing flow */
+    resize: none;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+#editor:focus {
+    background-color: #252525;
+    border-color: #555;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+}
+
+#editor::placeholder {
+    color: #555;
+    font-style: italic;
+}
+
+/* Scrollbar Styling for Webkit */
+#editor::-webkit-scrollbar {
+    width: 8px;
+}
+
+#editor::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+#editor::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+#editor::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Instruction Text Animation (Optional Polish) */
+p {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
