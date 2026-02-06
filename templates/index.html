@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing -writter</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+<body>
+    <h1> Write Don't Stop</h1>
+    <p> If you stop writting for 5 sec then everything will  desappears</p>
+    <textarea id ='editor' placeholder="Start Typing"></textarea>
+    <script>
+        const editor=document.getElementById('editor')
+           editor.addEventListener("input", async () => {
+      await fetch("/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: editor.value })
+      });
+    });
+
+    setInterval(async()=>{
+        const res=  await fetch('/check');
+        const data=await res.json();
+        editor.value=data.text;
+    },1000);
+
+    </script>
+</body>
+</html>
